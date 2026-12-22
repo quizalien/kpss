@@ -51,4 +51,7 @@ const ILLER = [
   { il: 'Şanlıurfa', sayi: 298, renk: '#38BDF8' },
   { il: 'Bursa', sayi: 290, renk: '#10B981' },
   { il: 'Siirt', sayi: 283, renk: '#10B981' },
-  { il: 'Samsun', sayi: 279, renk: '#1
+  { il: 'Samsun', sayi: 279, renk: '#10B981' },
+  { il: 'İzmir', sayi: 96, renk: '#94A3B8' },
+  { il: 'Ankara', sayi: 23, renk: '#94A3B8' },
+];
