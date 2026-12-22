@@ -1,0 +1,31 @@
+name: Render Saglik Bakanligi Video
+
+on:
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kodu indir
+        uses: actions/checkout@v4
+
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Paketleri yükle
+        run: npm install
+
+      - name: Tarayıcıyı indir
+        run: npx remotion browser ensure
+
+      - name: Videoyu oluştur (MP4)
+        run: npx remotion render src/index.ts SaglikBakanligi out/saglik-bakanligi.mp4
+
+      - name: Videoyu indirmeye aç
+        uses: actions/upload-artifact@v4
+        with:
+          name: saglik-bakanligi-video
+          path: out/saglik-bakanligi.mp4
